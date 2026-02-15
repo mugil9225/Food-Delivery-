@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery App - Wireframes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .phone-frame {
+            background: white;
+            border-radius: 30px;
+            padding: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .screen-label {
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .screen {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            width: 100%;
+            aspect-ratio: 9/19.5;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Common Elements */
+        .status-bar {
+            height: 30px;
+            background: #f9f9f9;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .nav-bar {
+            height: 50px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 15px;
+        }
+
+        .back-btn {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #333;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .nav-title {
+            font-weight: 600;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100% - 130px);
+        }
+
+        /* Wireframe Elements */
+        .box {
+            background: #f5f5f5;
+            border: 2px dashed #999;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .box-tall {
+            height: 150px;
+        }
+
+        .box-medium {
+            height: 100px;
+        }
+
+        .box-short {
+            height: 60px;
+        }
+
+        .text-line {
+            height: 12px;
+            background: #ddd;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .text-line.short {
+            width: 60%;
+        }
+
+        .text-line.medium {
+            width: 80%;
+        }
+
+        .text-line.title {
+            height: 16px;
+            width: 70%;
+            background: #bbb;
+            margin-bottom: 12px;
+        }
+
+        .button {
+            height: 50px;
+            background: #333;
+            color: white;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .button.outline {
+            background: white;
+            border: 2px solid #333;
+            color: #333;
+        }
+
+        .input-field {
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar {
+            height: 45px;
+            background: #f5f5f5;
+            border-radius: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 10px;
+        }
+
+        .icon-placeholder {
+            width: 20px;
+            height: 20px;
+            background: #999;
+            border-radius: 4px;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-horizontal {
+            display: flex;
+            gap: 15px;
+        }
+
+        .image-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .image-large {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .image-square {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: white;
+            border-top: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+            background: #ddd;
+            border-radius: 6px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #999;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .star {
+            width: 14px;
+            height: 14px;
+            background: #ffd700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 15px 0;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .floating-button {
+            position: absolute;
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #333;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Specific Screen Styles */
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #333;
+            border-radius: 30px;
+            margin-bottom: 30px;
+        }
+
+        .onboarding-image {
+            width: 100%;
+            height: 250px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+        }
+
+        .dot.active {
+            width: 24px;
+            background: #333;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category-item {
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            margin: 0 auto 8px;
+        }
+
+        .restaurant-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .notes {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .notes h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .notes ul {
+            margin-left: 20px;
+        }
+
+        .notes li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍔 Food Delivery App - Low-Fidelity Wireframes</h1>
+        <p class="subtitle">Mobile Application Design | Wireframe Prototype</p>
+
+        <div class="wireframe-grid">
+            <!-- Screen 1: Splash Screen -->
+            <div class="phone-frame">
+                <div class="screen-label">01. Splash Screen</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="splash-content">
+                        <div class="logo-placeholder"></div>
+                        <div class="text-line title"></div>
+                        <div class="text-line short"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 2: Onboarding -->
+            <div class="phone-frame">
+                <div class="screen-label">02. Onboarding</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="content">
+                        <div class="onboarding-image">Illustration</div>
+                        <div class="text-line title"></div>
+                        <div class="text-line medium"></div>
+                        <div class="text-line"></div>
+                        <div class="dots">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="button">Get Started</div>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <div class="text-line short" style="display: inline-block; width: 150px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 3: Login -->
+            <div class="phone-frame">
+                <div class="screen-label">03. Login / Sign Up</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="content">
+                        <div class="text-line title"></div>
+                        <div class="text-line short" style="margin-bottom: 30px;"></div>
+                        
+                        <div class="input-field">
+                            <div class="text-line short"></div>
+                        </div>
+                        <div class="input-field">
+                            <div class="text-line short"></div>
+                        </div>
+                        
+                        <div style="text-align: right; margin-bottom: 20px;">
+                            <div class="text-line short" style="display: inline-block; width: 120px;"></div>
+                        </div>
+                        
+                        <div class="button">Sign In</div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="button outline">Continue with Google</div>
+                        <div class="button outline">Continue with Apple</div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <div class="text-line short" style="display: inline-block; width: 180px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 4: Home Screen -->
+            <div class="phone-frame">
+                <div class="screen-label">04. Home / Browse</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="content">
+                        <div class="text-line title"></div>
+                        <div class="text-line short" style="margin-bottom: 15px;"></div>
+                        
+                        <div class="search-bar">
+                            <div class="icon-placeholder"></div>
+                            <div class="text-line short"></div>
+                        </div>
+                        
+                        <div class="category-scroll">
+                            <div class="category-item">
+                                <div class="category-icon"></div>
+                                <div class="text-line short"></div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-icon"></div>
+                                <div class="text-line short"></div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-icon"></div>
+                                <div class="text-line short"></div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-icon"></div>
+                                <div class="text-line short"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-line title" style="width: 50%; margin-bottom: 15px;"></div>
+                        
+                        <div class="restaurant-card">
+                            <div class="image-placeholder" style="height: 120px; border-radius: 0;">Image</div>
+                            <div style="padding: 12px;">
+                                <div class="text-line title" style="width: 60%;"></div>
+                                <div class="text-line short" style="margin-bottom: 10px;"></div>
+                                <div class="row">
+                                    <div class="rating">
+                                        <div class="star"></div>
+                                        <span>4.5</span>
+                                    </div>
+                                    <div class="text-line short" style="width: 80px; margin: 0;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="restaurant-card">
+                            <div class="image-placeholder" style="height: 120px; border-radius: 0;">Image</div>
+                            <div style="padding: 12px;">
+                                <div class="text-line title" style="width: 60%;"></div>
+                                <div class="text-line short" style="margin-bottom: 10px;"></div>
+                                <div class="row">
+                                    <div class="rating">
+                                        <div class="star"></div>
+                                        <span>4.8</span>
+                                    </div>
+                                    <div class="text-line short" style="width: 80px; margin: 0;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon" style="background: #333;"></div>
+                            <div class="nav-label" style="color: #333;">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 5: Restaurant Detail -->
+            <div class="phone-frame">
+                <div class="screen-label">05. Restaurant Detail</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="nav-title">Restaurant Name</div>
+                        <div class="icon-placeholder"></div>
+                    </div>
+                    <div class="content">
+                        <div class="image-large">Header Image</div>
+                        
+                        <div class="text-line title"></div>
+                        <div class="text-line short"></div>
+                        
+                        <div class="row" style="margin: 15px 0;">
+                            <div class="rating">
+                                <div class="star"></div>
+                                <span>4.5 (200+)</span>
+                            </div>
+                            <div class="text-line short" style="width: 100px; margin: 0;"></div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <div class="chip">All</div>
+                            <div class="chip">Pizza</div>
+                            <div class="chip">Burgers</div>
+                            <div class="chip">Sides</div>
+                        </div>
+                        
+                        <div class="card-horizontal">
+                            <div class="image-square">IMG</div>
+                            <div style="flex: 1;">
+                                <div class="text-line title" style="width: 80%;"></div>
+                                <div class="text-line short"></div>
+                                <div class="price-tag">$12.99</div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-horizontal">
+                            <div class="image-square">IMG</div>
+                            <div style="flex: 1;">
+                                <div class="text-line title" style="width: 80%;"></div>
+                                <div class="text-line short"></div>
+                                <div class="price-tag">$9.99</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-button">🛒
+                        <div class="badge">3</div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 6: Item Detail -->
+            <div class="phone-frame">
+                <div class="screen-label">06. Item Detail / Customize</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="nav-title"></div>
+                    </div>
+                    <div class="content">
+                        <div class="image-large">Item Image</div>
+                        
+                        <div class="text-line title"></div>
+                        <div class="text-line"></div>
+                        <div class="text-line short" style="margin-bottom: 15px;"></div>
+                        
+                        <div class="price-tag" style="margin-bottom: 20px;">$12.99</div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="text-line title" style="width: 40%; margin-bottom: 15px;"></div>
+                        
+                        <div class="card">
+                            <div class="row">
+                                <div class="text-line short" style="width: 120px; margin: 0;"></div>
+                                <input type="radio" name="size">
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="row">
+                                <div class="text-line short" style="width: 120px; margin: 0;"></div>
+                                <input type="radio" name="size">
+                            </div>
+                        </div>
+                        
+                        <div class="text-line title" style="width: 50%; margin: 20px 0 15px 0;"></div>
+                        
+                        <div class="card">
+                            <div class="row">
+                                <div class="text-line short" style="width: 120px; margin: 0;"></div>
+                                <input type="checkbox">
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="row">
+                                <div class="text-line short" style="width: 120px; margin: 0;"></div>
+                                <input type="checkbox">
+                            </div>
+                        </div>
+                        
+                        <div class="input-field" style="margin-top: 20px;">
+                            <div class="text-line short"></div>
+                        </div>
+                        
+                        <div class="button">Add to Cart - $12.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 7: Cart -->
+            <div class="phone-frame">
+                <div class="screen-label">07. Shopping Cart</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="nav-title">Your Cart</div>
+                    </div>
+                    <div class="content">
+                        <div class="text-line title" style="width: 50%; margin-bottom: 15px;"></div>
+                        
+                        <div class="card-horizontal" style="margin-bottom: 15px;">
+                            <div class="image-square">IMG</div>
+                            <div style="flex: 1;">
+                                <div class="text-line title" style="width: 70%;"></div>
+                                <div class="text-line short"></div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                                    <div style="display: flex; gap: 10px; align-items: center;">
+                                        <div class="button outline" style="width: 30px; height: 30px; margin: 0; border-radius: 15px; font-size: 18px;">−</div>
+                                        <span style="font-weight: 600;">2</span>
+                                        <div class="button" style="width: 30px; height: 30px; margin: 0; border-radius: 15px; font-size: 18px;">+</div>
+                                    </div>
+                                    <div class="price-tag" style="margin-left: auto;">$25.98</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-horizontal" style="margin-bottom: 15px;">
+                            <div class="image-square">IMG</div>
+                            <div style="flex: 1;">
+                                <div class="text-line title" style="width: 70%;"></div>
+                                <div class="text-line short"></div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                                    <div style="display: flex; gap: 10px; align-items: center;">
+                                        <div class="button outline" style="width: 30px; height: 30px; margin: 0; border-radius: 15px; font-size: 18px;">−</div>
+                                        <span style="font-weight: 600;">1</span>
+                                        <div class="button" style="width: 30px; height: 30px; margin: 0; border-radius: 15px; font-size: 18px;">+</div>
+                                    </div>
+                                    <div class="price-tag" style="margin-left: auto;">$9.99</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="text-line title" style="width: 40%; margin-bottom: 15px;"></div>
+                        
+                        <div class="row">
+                            <div class="text-line short" style="width: 80px; margin: 0;"></div>
+                            <div class="text-line short" style="width: 60px; margin: 0;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="text-line short" style="width: 100px; margin: 0;"></div>
+                            <div class="text-line short" style="width: 60px; margin: 0;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="text-line short" style="width: 90px; margin: 0;"></div>
+                            <div class="text-line short" style="width: 60px; margin: 0;"></div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="text-line title" style="width: 80px; margin: 0;"></div>
+                            <div class="price-tag">$40.96</div>
+                        </div>
+                        
+                        <div class="button">Proceed to Checkout</div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 8: Checkout -->
+            <div class="phone-frame">
+                <div class="screen-label">08. Checkout</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="nav-title">Checkout</div>
+                    </div>
+                    <div class="content">
+                        <div class="text-line title" style="width: 50%; margin-bottom: 15px;"></div>
+                        
+                        <div class="card">
+                            <div class="row" style="margin-bottom: 8px;">
+                                <div class="text-line short" style="width: 120px; margin: 0;"></div>
+                                <div class="text-line short" style="width: 60px; margin: 0;"></div>
+                            </div>
+                            <div class="text-line short"></div>
+                            <div class="text-line short"></div>
+                        </div>
+                        
+                        <div class="text-line title" style="width: 50%; margin: 20px 0 15px 0;"></div>
+                        
+                        <div class="card">
+                            <div class="row" style="margin-bottom: 8px;">
+                                <div class="icon-placeholder"></div>
+                                <div style="flex: 1; padding: 0 10px;">
+                                    <div class="text-line short"></div>
+                                </div>
+                                <input type="radio" name="payment" checked>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="row" style="margin-bottom: 8px;">
+                                <div class="icon-placeholder"></div>
+                                <div style="flex: 1; padding: 0 10px;">
+                                    <div class="text-line short"></div>
+                                </div>
+                                <input type="radio" name="payment">
+                            </div>
+                        </div>
+                        
+                        <div class="text-line title" style="width: 50%; margin: 20px 0 15px 0;"></div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <div class="chip">ASAP</div>
+                            <div class="chip">Schedule</div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="row">
+                            <div class="text-line short" style="width: 80px; margin: 0;"></div>
+                            <div class="text-line short" style="width: 60px; margin: 0;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="text-line short" style="width: 100px; margin: 0;"></div>
+                            <div class="text-line short" style="width: 60px; margin: 0;"></div>
+                        </div>
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="text-line title" style="width: 80px; margin: 0;"></div>
+                            <div class="price-tag">$40.96</div>
+                        </div>
+                        
+                        <div class="button">Place Order</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 9: Order Tracking -->
+            <div class="phone-frame">
+                <div class="screen-label">09. Order Tracking</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="nav-title">Track Order</div>
+                    </div>
+                    <div class="content">
+                        <div class="box box-tall" style="display: flex; align-items: center; justify-content: center; color: #999;">
+                            Map View
+                        </div>
+                        
+                        <div class="text-line title" style="width: 60%; margin: 20px 0 15px 0;"></div>
+                        
+                        <div style="position: relative; padding-left: 30px; margin-bottom: 30px;">
+                            <div style="position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #ddd;"></div>
+                            
+                            <div style="position: relative; margin-bottom: 25px;">
+                                <div style="position: absolute; left: -26px; width: 16px; height: 16px; background: #333; border-radius: 8px; border: 3px solid white; box-shadow: 0 0 0 2px #333;"></div>
+                                <div class="text-line short" style="width: 120px; background: #333; margin-bottom: 5px;"></div>
+                                <div class="text-line short" style="width: 80px;"></div>
+                            </div>
+                            
+                            <div style="position: relative; margin-bottom: 25px;">
+                                <div style="position: absolute; left: -26px; width: 16px; height: 16px; background: #333; border-radius: 8px; border: 3px solid white; box-shadow: 0 0 0 2px #333;"></div>
+                                <div class="text-line short" style="width: 100px; margin-bottom: 5px;"></div>
+                                <div class="text-line short" style="width: 80px;"></div>
+                            </div>
+                            
+                            <div style="position: relative; margin-bottom: 25px;">
+                                <div style="position: absolute; left: -26px; width: 16px; height: 16px; background: white; border: 3px solid #ddd; border-radius: 8px;"></div>
+                                <div class="text-line short" style="width: 110px; margin-bottom: 5px;"></div>
+                                <div class="text-line short" style="width: 80px;"></div>
+                            </div>
+                            
+                            <div style="position: relative;">
+                                <div style="position: absolute; left: -26px; width: 16px; height: 16px; background: white; border: 3px solid #ddd; border-radius: 8px;"></div>
+                                <div class="text-line short" style="width: 90px; margin-bottom: 5px;"></div>
+                                <div class="text-line short" style="width: 80px;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div style="width: 50px; height: 50px; background: #f0f0f0; border-radius: 25px;"></div>
+                                <div style="flex: 1;">
+                                    <div class="text-line short" style="width: 100px;"></div>
+                                    <div class="text-line short" style="width: 80px;"></div>
+                                </div>
+                                <div class="icon-placeholder" style="background: #333; border-radius: 20px; width: 40px; height: 40px;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="button outline" style="margin-top: 15px;">Cancel Order</div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon" style="background: #333;"></div>
+                            <div class="nav-label" style="color: #333;">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 10: Order History -->
+            <div class="phone-frame">
+                <div class="screen-label">10. Order History</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="nav-title">My Orders</div>
+                    </div>
+                    <div class="content">
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <div class="chip" style="background: #333; color: white;">Active</div>
+                            <div class="chip">Past</div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 15px;">
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="text-line title" style="width: 120px; margin: 0;"></div>
+                                <div class="chip" style="margin: 0; background: #ffe0b2; color: #f57c00; border: none;">In Progress</div>
+                            </div>
+                            <div class="text-line short" style="margin-bottom: 10px;"></div>
+                            <div class="row" style="margin-top: 10px;">
+                                <div class="text-line short" style="width: 100px; margin: 0;"></div>
+                                <div class="price-tag" style="font-size: 14px;">$40.96</div>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 15px;">
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="text-line title" style="width: 120px; margin: 0;"></div>
+                                <div class="chip" style="margin: 0; background: #e8f5e9; color: #2e7d32; border: none;">Delivered</div>
+                            </div>
+                            <div class="text-line short" style="margin-bottom: 10px;"></div>
+                            <div class="row" style="margin-top: 10px;">
+                                <div class="text-line short" style="width: 100px; margin: 0;"></div>
+                                <div class="price-tag" style="font-size: 14px;">$28.50</div>
+                            </div>
+                            <div class="button outline" style="margin-top: 10px; height: 40px;">Reorder</div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="text-line title" style="width: 120px; margin: 0;"></div>
+                                <div class="chip" style="margin: 0; background: #e8f5e9; color: #2e7d32; border: none;">Delivered</div>
+                            </div>
+                            <div class="text-line short" style="margin-bottom: 10px;"></div>
+                            <div class="row" style="margin-top: 10px;">
+                                <div class="text-line short" style="width: 100px; margin: 0;"></div>
+                                <div class="price-tag" style="font-size: 14px;">$35.99</div>
+                            </div>
+                            <div class="button outline" style="margin-top: 10px; height: 40px;">Reorder</div>
+                        </div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon" style="background: #333;"></div>
+                            <div class="nav-label" style="color: #333;">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 11: Profile -->
+            <div class="phone-frame">
+                <div class="screen-label">11. User Profile</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-title">Profile</div>
+                        <div class="icon-placeholder"></div>
+                    </div>
+                    <div class="content">
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <div style="width: 80px; height: 80px; background: #f0f0f0; border-radius: 40px; margin: 0 auto 15px; border: 3px solid #333;"></div>
+                            <div class="text-line title" style="width: 120px; margin: 0 auto 8px auto;"></div>
+                            <div class="text-line short" style="width: 180px; margin: 0 auto;"></div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="icon-placeholder"></div>
+                                <div class="text-line short" style="flex: 1;"></div>
+                                <span style="color: #999;">›</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="icon-placeholder"></div>
+                                <div class="text-line short" style="flex: 1;"></div>
+                                <span style="color: #999;">›</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="icon-placeholder"></div>
+                                <div class="text-line short" style="flex: 1;"></div>
+                                <span style="color: #999;">›</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="icon-placeholder"></div>
+                                <div class="text-line short" style="flex: 1;"></div>
+                                <span style="color: #999;">›</span>
+                            </div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="card" style="margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="icon-placeholder"></div>
+                                <div class="text-line short" style="flex: 1;"></div>
+                                <span style="color: #999;">›</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="icon-placeholder"></div>
+                                <div class="text-line short" style="flex: 1;"></div>
+                                <span style="color: #999;">›</span>
+                            </div>
+                        </div>
+                        
+                        <div class="button outline" style="margin-top: 20px; color: #f44336; border-color: #f44336;">Sign Out</div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon" style="background: #333;"></div>
+                            <div class="nav-label" style="color: #333;">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 12: Search/Filter -->
+            <div class="phone-frame">
+                <div class="screen-label">12. Search & Filters</div>
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="back-btn">←</div>
+                        <div class="search-bar" style="flex: 1; margin: 0;">
+                            <div class="icon-placeholder"></div>
+                            <div class="text-line short"></div>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                            <div class="chip">All</div>
+                            <div class="chip">Fast Delivery</div>
+                            <div class="chip">Top Rated</div>
+                            <div class="chip">Offers</div>
+                            <div class="chip">Vegetarian</div>
+                        </div>
+                        
+                        <div class="text-line title" style="width: 40%; margin-bottom: 15px;"></div>
+                        
+                        <div class="restaurant-card">
+                            <div class="image-placeholder" style="height: 120px; border-radius: 0;">Image</div>
+                            <div style="padding: 12px;">
+                                <div class="text-line title" style="width: 60%;"></div>
+                                <div class="text-line short" style="margin-bottom: 10px;"></div>
+                                <div class="row">
+                                    <div class="rating">
+                                        <div class="star"></div>
+                                        <span>4.7</span>
+                                    </div>
+                                    <div class="text-line short" style="width: 80px; margin: 0;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="restaurant-card">
+                            <div class="image-placeholder" style="height: 120px; border-radius: 0;">Image</div>
+                            <div style="padding: 12px;">
+                                <div class="text-line title" style="width: 60%;"></div>
+                                <div class="text-line short" style="margin-bottom: 10px;"></div>
+                                <div class="row">
+                                    <div class="rating">
+                                        <div class="star"></div>
+                                        <span>4.3</span>
+                                    </div>
+                                    <div class="text-line short" style="width: 80px; margin: 0;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Home</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon" style="background: #333;"></div>
+                            <div class="nav-label" style="color: #333;">Search</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Orders</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon"></div>
+                            <div class="nav-label">Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notes">
+            <h3>📋 Wireframe Documentation</h3>
+            <p><strong>Project:</strong> Food Delivery Mobile App - Low-Fidelity Wireframes</p>
+            <p><strong>Screens Included:</strong> 12 key screens covering complete user journeys</p>
+            
+            <h3 style="margin-top: 20px;">Key User Flows:</h3>
+            <ul>
+                <li><strong>Onboarding Flow:</strong> Splash → Onboarding → Login/Sign Up</li>
+                <li><strong>Browse & Order Flow:</strong> Home → Restaurant Detail → Item Customization → Cart → Checkout</li>
+                <li><strong>Order Management:</strong> Order Tracking → Order History</li>
+                <li><strong>Account Management:</strong> User Profile → Settings</li>
+                <li><strong>Discovery:</strong> Search & Filters</li>
+            </ul>
+            
+            <h3 style="margin-top: 20px;">Design Elements:</h3>
+            <ul>
+                <li>Consistent navigation with bottom tab bar</li>
+                <li>Standard mobile UI patterns (cards, lists, buttons)</li>
+                <li>Clear hierarchy using placeholder boxes and lines</li>
+                <li>Common interactions (search, filters, quantity selectors)</li>
+                <li>Status indicators (order progress, ratings, badges)</li>
+            </ul>
+            
+            <h3 style="margin-top: 20px;">Next Steps for High-Fidelity Design:</h3>
+            <ul>
+                <li>Add brand colors, typography, and visual identity</li>
+                <li>Replace placeholders with actual content and images</li>
+                <li>Add microinteractions and animations</li>
+                <li>Create responsive layouts for different screen sizes</li>
+                <li>Build interactive prototype with transitions</li>
+            </ul>
+            
+            <p style="margin-top: 20px;"><strong>Note:</strong> This HTML wireframe demonstrates the structure and layout. For Figma/Adobe XD submission, recreate these screens using those tools' native components and features for better collaboration and handoff to developers.</p>
+        </div>
+    </div>
+</body>
+</html>
